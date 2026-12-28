@@ -1,0 +1,5 @@
+export const EMAIL_LINK = "mailto:a.kosherenkov@gmail.com";
+export const LINKEDIN_LINK =
+  "https://www.linkedin.com/in/artem-kosherenkov-b7343417b/";
+export const GITHUB_LINK = "https://github.com/kosherenkov";
+export const CV_FILE = "/Kosherenkov%20Artem%20Middle%20QA%20Engineer.pdf";

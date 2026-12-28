@@ -1,0 +1,164 @@
+/* Portfolio design system: component styles.
+   Colours, spacing, radii and sizes are variables from tokens.json.
+   Text sizes are the type classes from tokens.json (display, title, body and so on), set in the markup. */
+:root,[data-theme=dark]{color-scheme:dark}
+[data-theme=light]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+body{margin:0;background:var(--background);color:var(--text);overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Section */
+.pf-section{padding:var(--space-16) var(--gutter);border-top:1px solid var(--line)}
+.pf-section-tint,.pf-footer{background:var(--surface)}
+.pf-head{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);align-items:baseline;justify-content:space-between;margin-bottom:var(--space-6)}
+.pf-intro{flex-basis:100%;max-width:var(--measure);margin:var(--space-2) 0;color:var(--text-muted)}
+.pf-hint{color:var(--text-muted)}
+.pf-hint b,.pf-accent{color:var(--accent)}
+
+/* Button */
+.pf-button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-large);padding:0 var(--space-5);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--background);color:var(--text);text-decoration:none;white-space:nowrap}
+.pf-button:hover{border-color:var(--text-muted)}
+.pf-button-primary,.pf-button-primary:hover{border-color:transparent;background:var(--accent);color:var(--on-accent)}
+.pf-button-primary:hover{background:var(--accent-hover)}
+.pf-button-compact{min-height:var(--control);padding:0 var(--space-4)}
+.pf-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* TextLink */
+.pf-links{display:flex;flex-wrap:wrap;gap:0 var(--space-6)}
+.pf-link{display:inline-flex;align-items:center;min-height:var(--control);text-decoration:underline 2px var(--accent);text-underline-offset:4px}
+.pf-link:hover{text-decoration-thickness:4px}
+
+/* ThemeSwitch */
+.pf-switch{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--control);padding:0;border:0;background:none;color:var(--text)}
+.pf-switch i{position:relative;width:44px;height:24px;border:2px solid currentColor;border-radius:var(--radius-full)}
+.pf-switch i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:currentColor;transition:transform .15s}
+.pf-switch[aria-checked=true] i::after{transform:translateX(20px)}
+/* The theme decides too, so the knob does not slide when a page opens in the saved light theme */
+[data-theme=light] .pf-switch i::after{transform:none}
+
+/* SiteNav */
+.pf-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 var(--space-6);padding-top:var(--space-4)}
+.pf-nav a{display:inline-flex;align-items:center;min-height:var(--control);text-decoration:none}
+.pf-nav a:hover{color:var(--accent)}
+
+/* Badge */
+.pf-badge{position:relative;width:var(--badge-width)}
+.pf-badge-strap{position:absolute;left:50%;top:0;width:26px;height:88px;margin-left:-13px;background:var(--accent)}
+.pf-badge-strap::after{content:"";position:absolute;left:3px;bottom:-14px;width:20px;height:24px;border-radius:var(--radius-sm);background:var(--line-strong)}
+.pf-badge-card{position:relative;top:94px;height:384px;margin-bottom:94px;transition:transform .5s;transform-style:preserve-3d}
+.pf-badge{perspective:1400px}
+.pf-badge.is-flipped .pf-badge-card{transform:rotateY(180deg)}
+.pf-badge-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:38px 18px 18px;border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:inset 0 0 0 1px var(--line);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pf-badge-face::before{content:"";position:absolute;top:13px;left:50%;width:58px;height:12px;margin-left:-29px;border-radius:var(--radius-full);background:var(--background);box-shadow:inset 0 0 0 1px var(--line)}
+.pf-badge-back{transform:rotateY(180deg)}
+.pf-badge.is-flipped .pf-badge-front,.pf-badge:not(.is-flipped) .pf-badge-back{visibility:hidden;transition:visibility 0s .5s}
+.pf-badge img{display:block;width:100%;height:208px;object-fit:cover;object-position:50% 0;border-radius:var(--radius-md);background:var(--surface)}
+.pf-badge b{margin-top:var(--space-3);white-space:nowrap}
+.pf-badge span{color:var(--text-muted)}
+.pf-badge .pf-button{margin-top:auto}
+.pf-badge .pf-links{display:grid;margin-top:var(--space-3)}
+
+/* Facts */
+.pf-facts{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-10);padding-top:var(--space-4);border-top:1px solid var(--line)}
+.pf-facts dt{color:var(--text-muted)}
+
+/* Hero */
+.pf-hero{position:relative;min-height:540px;padding:0 var(--gutter) var(--space-12) calc(var(--gutter) + var(--badge-width) + var(--space-12))}
+.pf-hero .pf-badge{position:absolute;left:var(--gutter);top:0}
+.pf-hero .display{margin-top:56px}
+.pf-hero .subtitle{margin-top:var(--space-3);color:var(--accent);text-wrap:balance}
+.pf-hero .lead{max-width:46ch;margin-top:var(--space-4);color:var(--text-muted)}
+.pf-hero .pf-actions{margin-top:var(--space-6)}
+.pf-hero .pf-facts{margin-top:var(--space-8)}
+
+/* Skills */
+.pf-skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8)}
+.pf-skills>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.pf-skills .heading{padding-bottom:var(--space-3);border-bottom:2px solid var(--accent)}
+.pf-skills>div>p{margin:var(--space-3) 0 var(--space-2);color:var(--text-muted)}
+.pf-skills summary,.pf-skill{display:flex;justify-content:space-between;gap:var(--space-2);align-items:center;min-height:var(--space-10);list-style:none}
+.pf-skills summary{cursor:pointer}
+.pf-skills summary::-webkit-details-marker{display:none}
+.pf-skills summary::after{content:"+";color:var(--accent);font-weight:700;font-size:1.25em;line-height:1}
+.pf-skills [open] summary::after{content:"\2212"}
+.pf-skills summary:hover{color:var(--accent)}
+.pf-skills details p{padding:0 var(--space-4) var(--space-3) 0;color:var(--text-muted)}
+
+/* AgentStages */
+.pf-stages{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-12);border-top:1px solid var(--line)}
+.pf-stages>div{display:grid;grid-template-columns:200px 1fr;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pf-stages dd{color:var(--text-muted)}
+
+/* Principles */
+.pf-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5) var(--space-8)}
+.pf-principles p{color:var(--text-muted)}
+.pf-principles-title{margin:var(--space-12) 0 var(--space-4)}
+
+/* CaseStudy */
+.pf-case{display:grid;grid-template-columns:4fr 8fr;gap:var(--space-12);padding:var(--space-8) 0 var(--space-10);border-top:1px solid var(--line)}
+.pf-case .metric{margin-top:var(--space-6);color:var(--accent)}
+.pf-case-was{margin-top:var(--space-2);color:var(--text-muted)}
+.pf-bars{display:grid;gap:6px;margin-top:var(--space-4)}
+.pf-bars i{display:block;height:10px;border-radius:var(--radius-full);background:var(--line-strong)}
+.pf-bars i+i{background:var(--accent)}
+.pf-case dl>div{display:grid;grid-template-columns:104px 1fr;gap:var(--space-4)}
+.pf-case dl>div+div{margin-top:var(--space-5)}
+.pf-case dt{color:var(--text-muted)}
+.pf-steps{margin-top:var(--space-4)}
+.pf-steps li{position:relative;padding:0 0 var(--space-3) 30px;color:var(--text-muted);line-height:1.35}
+.pf-steps li:last-child{padding-bottom:0;color:var(--accent);font-weight:700}
+.pf-steps li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line-strong)}
+.pf-steps li:last-child::before{background:var(--accent)}
+.pf-steps li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.pf-note{padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--text-muted)}
+
+/* BugReports */
+.pf-bugs{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-12);align-items:start}
+.pf-bugs .pf-intro{margin:var(--space-6) 0 var(--space-4)}
+.pf-bug{margin:-6px -2px;padding:6px 2px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;letter-spacing:inherit;text-decoration:underline wavy 2px var(--accent);text-underline-offset:5px;text-decoration-skip-ink:none}
+.pf-bug:hover{color:var(--accent)}
+.pf-bug.is-shown{outline:3px solid var(--accent);outline-offset:3px}
+[data-bug]{scroll-margin-top:var(--space-4)}
+.pf-fixed{margin-left:var(--space-2);color:var(--accent);font-weight:700;white-space:nowrap}
+.pf-bug-list{border-top:1px solid var(--line)}
+.pf-bug-list li{display:grid;grid-template-columns:1fr auto;gap:var(--space-1) var(--space-4);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.pf-bug-list b,.pf-bug-list span{display:block}
+.pf-bug-list span{color:var(--text-muted)}
+.pf-report{position:fixed;z-index:20;right:var(--space-6);bottom:var(--space-6);width:min(var(--report-width),calc(100vw - 48px));max-height:calc(100vh - 48px);overflow-y:auto;padding:var(--space-5);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-report);outline:0}
+.pf-report[hidden]{display:none}
+.pf-report-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);color:var(--text-muted)}
+.pf-report-close{width:var(--control);padding:0}
+.pf-report .heading{margin:var(--space-2) 0 var(--space-4)}
+.pf-report dl{display:grid;grid-template-columns:98px 1fr;gap:var(--space-2) var(--space-3);margin-bottom:var(--space-4)}
+.pf-report dt{color:var(--text-muted)}
+.pf-report ol{padding-left:1.15em;list-style:decimal}
+.pf-report .pf-accent{font-weight:700}
+
+/* Experience */
+.pf-job{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-5);padding:var(--space-6) 0;border-top:1px solid var(--line)}
+.pf-job .heading{margin-bottom:var(--space-1)}
+.pf-job-date,.pf-job p,.pf-job ul{color:var(--text-muted)}
+.pf-job .ui{margin-bottom:var(--space-2);color:var(--text)}
+.pf-job li{position:relative;padding-left:18px}
+.pf-job li+li{margin-top:6px}
+.pf-job li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* SiteFooter */
+.pf-footer{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:center;padding:var(--space-10) var(--gutter);border-top:1px solid var(--line)}
+.pf-footer-date{margin-right:auto;color:var(--text-muted)}
+
+/* Narrower than the full layout: headings scale with the window */
+@media(max-width:1190px){.metric{font-size:clamp(64px,7.4vw,88px)}.display{font-size:clamp(38px,5.6vw,66px)}.title{font-size:clamp(32px,3.6vw,42px)}.subtitle{font-size:clamp(22px,2.6vw,30px)}}
+/* Small laptop, tablet */
+@media(max-width:1000px){.pf-bugs,.pf-stages,.pf-case{grid-template-columns:minmax(0,1fr)}.pf-bugs,.pf-case{gap:var(--space-6)}.pf-bars{max-width:420px}.pf-skills{grid-template-columns:1fr 1fr}.pf-skills>div{display:block}.pf-skills summary,.pf-skill{min-height:var(--control)}}
+/* Tablet: the theme switch loses its visible label, so the menu stays in one row */
+@media(max-width:900px){.pf-nav .pf-switch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Tablet, phone: the badge moves above the title, section links are hidden, the theme switch stands in the top right corner */
+@media(max-width:820px){.pf-section{padding-block:var(--space-12)}.pf-hero{display:flex;flex-direction:column;min-height:0;padding-left:var(--gutter);padding-bottom:var(--space-8)}.pf-badge{width:224px}.pf-hero .pf-badge{position:relative;left:auto;order:-1;margin:0 auto}.pf-badge-strap{height:58px}.pf-badge-card{top:64px;height:356px;margin-bottom:64px}.pf-badge img{height:184px}.pf-nav{padding-top:0}.pf-nav a{display:none}.pf-hero .pf-nav{position:absolute;top:var(--space-2);right:var(--gutter)}.pf-hero .display{margin-top:var(--space-6);font-size:min(10.4vw,60px)}.lead{font-size:18px}.pf-facts{gap:var(--space-3) var(--space-6)}.pf-job{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
+/* Phone: skills become pills, the report slides up from the bottom */
+@media(max-width:560px){.pf-skills{grid-template-columns:minmax(0,1fr)}.pf-skills>div>div{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}.pf-skills summary{padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-full)}.pf-skill{min-height:28px;padding:0 6px 0 2px;color:var(--text-muted)}.pf-skills [open]{flex-basis:100%}.pf-skills [open] summary{width:max-content}.pf-skills details p{padding:var(--space-3) 0 var(--space-1)}.pf-stages>div,.pf-case dl>div{grid-template-columns:minmax(0,1fr);gap:2px}.pf-principles{grid-template-columns:minmax(0,1fr)}.pf-footer-date{width:100%}.pf-report{left:0;right:0;bottom:0;width:auto;max-height:72vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}.pf-report dl{gap:6px var(--space-3)}.pf-report-open{padding-bottom:66vh}}
+@media(prefers-reduced-motion:reduce){.pf-badge-card,.pf-badge-face,.pf-switch i::after{transition:none}}
