@@ -12,8 +12,8 @@ const facts = [
 export default function Hero() {
   return (
     <header className="pf-hero" id="top">
-      <Badge />
       <SiteNav />
+      <Badge />
       <h1 className="display">Middle QA Engineer</h1>
       <p className="subtitle">I build AI agents that speed up testing</p>
       <p className="lead">
