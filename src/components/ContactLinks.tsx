@@ -1,4 +1,5 @@
-import { EMAIL_LINK, GITHUB_LINK, LINKEDIN_LINK } from "@/content/contacts";
+import { EMAIL_LINK } from "@/content/contacts";
+import ProfileLinks from "./ProfileLinks";
 
 export default function ContactLinks() {
   return (
@@ -6,17 +7,7 @@ export default function ContactLinks() {
       <a className="pf-link" href={EMAIL_LINK}>
         Email
       </a>
-      <a
-        className="pf-link"
-        href={LINKEDIN_LINK}
-        target="_blank"
-        rel="noopener"
-      >
-        LinkedIn
-      </a>
-      <a className="pf-link" href={GITHUB_LINK} target="_blank" rel="noopener">
-        GitHub
-      </a>
+      <ProfileLinks />
     </div>
   );
 }

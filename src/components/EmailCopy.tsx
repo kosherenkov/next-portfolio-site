@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EMAIL, EMAIL_LINK } from "@/content/contacts";
+import { EMAIL } from "@/content/contacts";
 
 const COPIED_MS = 2000;
 
-/** The address is visible and can be copied, because a mailto link does nothing without a mail app. */
+/** The address is plain text that can be selected by hand. Only the button copies it. */
 export default function EmailCopy() {
   const [copied, setCopied] = useState(false);
-  const link = useRef<HTMLAnchorElement>(null);
+  const address = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [name, domain] = EMAIL.split("@");
 
@@ -20,8 +20,8 @@ export default function EmailCopy() {
     } catch {
       // The clipboard is blocked: copy the old way. If that fails too, the address stays selected for Ctrl+C.
       const selection = window.getSelection();
-      if (!selection || !link.current) return;
-      selection.selectAllChildren(link.current);
+      if (!selection || !address.current) return;
+      selection.selectAllChildren(address.current);
       if (!document.execCommand("copy")) return;
       selection.removeAllRanges();
     }
@@ -32,13 +32,13 @@ export default function EmailCopy() {
 
   return (
     <div className="pf-email">
-      <a ref={link} className="ui" href={EMAIL_LINK}>
+      <div ref={address} className="pf-email-address ui">
         <span>
           {name}
           <wbr />
           {`@${domain}`}
         </span>
-      </a>
+      </div>
       <button
         type="button"
         className="action"
