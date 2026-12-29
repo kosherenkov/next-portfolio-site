@@ -1,5 +1,6 @@
-import { CV_FILE, EMAIL_LINK } from "@/content/contacts";
+import { CV_FILE } from "@/content/contacts";
 import Badge from "./Badge";
+import EmailCopy from "./EmailCopy";
 import SiteNav from "./SiteNav";
 
 const facts = [
@@ -10,7 +11,7 @@ const facts = [
 
 export default function Hero() {
   return (
-    <header className="pf-hero">
+    <header className="pf-hero" id="top">
       <Badge />
       <SiteNav />
       <h1 className="display">Middle QA Engineer</h1>
@@ -27,9 +28,7 @@ export default function Hero() {
         >
           Download CV
         </a>
-        <a className="pf-button action" href={EMAIL_LINK}>
-          Email me
-        </a>
+        <EmailCopy />
       </div>
       <dl className="pf-facts">
         {facts.map(({ name, value }) => (

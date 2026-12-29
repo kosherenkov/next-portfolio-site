@@ -76,7 +76,10 @@ export function PlantedBugs({ children }: { children: React.ReactNode }) {
     panel.current?.focus({ preventScroll: true });
     // The report covers most of a phone screen, so the fixed word moves above it.
     if (window.innerWidth <= PHONE_WIDTH) {
-      placeOf(opened)?.scrollIntoView({ block: "start" });
+      placeOf(opened)?.scrollIntoView({
+        block: "start",
+        behavior: "instant",
+      });
     }
     return () => document.body.classList.remove("pf-report-open");
   }, [opened]);

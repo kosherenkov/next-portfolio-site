@@ -25,6 +25,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       className={familjen.variable}
       suppressHydrationWarning
     >
